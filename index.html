@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fragrance Tijuana</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { background-color: #f8f8f8; color: #1a1a1a; font-family: 'Inter', sans-serif; }
+  .perfume-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); transition: all 0.3s ease; cursor: pointer; }
+  .buy-btn { background: linear-gradient(90deg, #1a1a1a, #3b3b3b); color: #fff; }
+  .buy-btn:hover { background: linear-gradient(90deg, #3b3b3b, #1a1a1a); }
+</style>
+</head>
+<body>
+
+<header class="bg-white shadow-lg p-5 text-center">
+  <h1 class="text-3xl font-bold tracking-wide">Fragrance Tijuana</h1>
+  <p class="text-gray-600">Perfumes originales y decants premium 💎</p>
+</header>
+
+<section id="catalog" class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></section>
+
+<footer class="bg-white border-t py-6 text-center">
+  <p class="text-gray-600 mb-2">Síguenos en nuestras redes sociales</p>
+  <div class="flex justify-center gap-6 mb-3">
+    <a href="https://www.instagram.com/fragrance_tijuana/" target="_blank" class="text-gray-800 hover:text-pink-600 text-2xl">Instagram</a>
+    <a href="https://www.tiktok.com/@fragrance_tijuana" target="_blank" class="text-gray-800 hover:text-black text-2xl">TikTok</a>
+  </div>
+  <p class="text-sm text-gray-500">© 2025 Fragrance Tijuana — Todos los derechos reservados</p>
+</footer>
+
+<script>
+const perfumes = [
+  {name:'Valentino Uomo Born in Roma', image:'img/valentino.jpg', prices:{'100ml':3135,'10ml':315,'5ml':160,'3ml':95}},
+  {name:'Jean Paul Gaultier Le Beau', image:'img/lebeau.jpg', prices:{'125ml':2890,'10ml':290,'5ml':150,'3ml':95}},
+  {name:'Le Male Elixir', image:'img/elixir.jpg', prices:{'75ml':2850,'10ml':285,'5ml':150,'3ml':90}},
+  {name:'Creed Aventus', image:'img/creed.jpg', prices:{'100ml':8950,'10ml':895,'5ml':460,'3ml':280}},
+  {name:'YSL Myslf', image:'img/ysl.jpg', prices:{'60ml':2450,'10ml':245,'5ml':130,'3ml':85}},
+  {name:'212 VIP Black', image:'img/vipblack.jpg', prices:{'100ml':2190,'10ml':220,'5ml':115,'3ml':75}},
+  {name:'1 Million Parfum', image:'img/million.jpg', prices:{'100ml':2550,'10ml':255,'5ml':135,'3ml':85}}
+];
+
+const catalog = document.getElementById('catalog');
+
+perfumes.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'bg-white rounded-2xl overflow-hidden perfume-card shadow-md';
+  card.innerHTML = `
+    <div class="w-full h-64 bg-gray-100 flex items-center justify-center">
+      <img src="${p.image}" class="max-h-full object-contain">
+    </div>
+    <div class="p-5">
+      <h2 class="text-xl font-semibold mb-2">${p.name}</h2>
+      <ul class="mb-4 text-gray-700">
+        ${Object.entries(p.prices).map(([size, price]) => `<li>💧 ${size} – $${price} MXN</li>`).join('')}
+      </ul>
+      <a href="https://wa.me/526647813813?text=Hola,%20quiero%20${encodeURIComponent(p.name)}" target="_blank" class="block text-center py-2 rounded-xl buy-btn font-medium">Comprar por WhatsApp</a>
+    </div>`;
+  catalog.appendChild(card);
+});
+</script>
+
+</body>
+</html>
+
