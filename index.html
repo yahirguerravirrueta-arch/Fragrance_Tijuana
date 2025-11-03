@@ -6,28 +6,76 @@
 <title>Fragrance Tijuana</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  body { background-color: #f8f8f8; color: #1a1a1a; font-family: 'Inter', sans-serif; }
-  .perfume-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); transition: all 0.3s ease; cursor: pointer; }
-  .buy-btn { background: linear-gradient(90deg, #1a1a1a, #3b3b3b); color: #fff; }
-  .buy-btn:hover { background: linear-gradient(90deg, #3b3b3b, #1a1a1a); }
+  body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+  }
+
+  header {
+    background: #0a0a0a;
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.05);
+  }
+
+  .perfume-card {
+    background-color: #111;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .perfume-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+  }
+
+  .buy-btn {
+    background: linear-gradient(90deg, #444, #999);
+    color: #fff;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .buy-btn:hover {
+    background: linear-gradient(90deg, #999, #444);
+    transform: scale(1.03);
+  }
+
+  footer {
+    background-color: #0a0a0a;
+    color: #ccc;
+  }
+
+  a {
+    transition: color 0.3s ease;
+  }
+
+  a:hover {
+    color: #fff;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
 </style>
 </head>
 <body>
 
-<header class="bg-white shadow-lg p-5 text-center">
-  <h1 class="text-3xl font-bold tracking-wide">Fragrance Tijuana</h1>
-  <p class="text-gray-600">Perfumes originales y decants premium 💎</p>
+<header class="p-6 text-center">
+  <h1 class="text-3xl font-bold tracking-wide text-white">Fragrance Tijuana</h1>
+  <p class="text-gray-400">Perfumes originales y decants premium 💎</p>
 </header>
 
-<section id="catalog" class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></section>
+<section id="catalog" class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></section>
 
-<footer class="bg-white border-t py-6 text-center">
-  <p class="text-gray-600 mb-2">Síguenos en nuestras redes sociales</p>
+<footer class="border-t border-gray-800 py-6 text-center">
+  <p class="text-gray-400 mb-3">Síguenos en nuestras redes sociales</p>
   <div class="flex justify-center gap-6 mb-3">
-    <a href="https://www.instagram.com/fragrance_tijuana/" target="_blank" class="text-gray-800 hover:text-pink-600 text-2xl">Instagram</a>
-    <a href="https://www.tiktok.com/@fragrance_tijuana" target="_blank" class="text-gray-800 hover:text-black text-2xl">TikTok</a>
+    <a href="https://www.instagram.com/fragrance_tijuana/" target="_blank" class="hover:text-pink-500 text-xl">Instagram</a>
+    <a href="https://www.tiktok.com/@fragrance_tijuana" target="_blank" class="hover:text-white text-xl">TikTok</a>
   </div>
-  <p class="text-sm text-gray-500">© 2025 Fragrance Tijuana — Todos los derechos reservados</p>
+  <p class="text-sm text-gray-600">© 2025 Fragrance Tijuana — Todos los derechos reservados</p>
 </footer>
 
 <script>
@@ -45,17 +93,17 @@ const catalog = document.getElementById('catalog');
 
 perfumes.forEach(p => {
   const card = document.createElement('div');
-  card.className = 'bg-white rounded-2xl overflow-hidden perfume-card shadow-md';
+  card.className = 'perfume-card rounded-2xl overflow-hidden shadow-md flex flex-col';
   card.innerHTML = `
-    <div class="w-full h-64 bg-gray-100 flex items-center justify-center">
-      <img src="${p.image}" class="max-h-full object-contain">
+    <div class="w-full h-64 bg-black flex items-center justify-center">
+      <img src="${p.image}" alt="${p.name}">
     </div>
-    <div class="p-5">
-      <h2 class="text-xl font-semibold mb-2">${p.name}</h2>
-      <ul class="mb-4 text-gray-700">
-        ${Object.entries(p.prices).map(([size, price]) => `<li>💧 ${size} – $${price} MXN</li>`).join('')}
+    <div class="p-5 flex flex-col justify-between flex-1">
+      <h2 class="text-xl font-semibold mb-3 text-white text-center">${p.name}</h2>
+      <ul class="mb-5 text-gray-300 text-sm">
+        ${Object.entries(p.prices).map(([size, price]) => `<li>💧 ${size} – <span class="text-white font-medium">$${price} MXN</span></li>`).join('')}
       </ul>
-      <a href="https://wa.me/526647813813?text=Hola,%20quiero%20${encodeURIComponent(p.name)}" target="_blank" class="block text-center py-2 rounded-xl buy-btn font-medium">Comprar por WhatsApp</a>
+      <a href="https://wa.me/526647813813?text=Hola,%20quiero%20${encodeURIComponent(p.name)}" target="_blank" class="block text-center py-2 rounded-xl buy-btn">Comprar por WhatsApp</a>
     </div>`;
   catalog.appendChild(card);
 });
@@ -63,4 +111,8 @@ perfumes.forEach(p => {
 
 </body>
 </html>
+
+</body>
+</html>
+
 
